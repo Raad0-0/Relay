@@ -1,0 +1,26 @@
+# Gradle build output
+.gradle/
+build/
+app/build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys and secrets — never commit
+*.jks
+*.keystore
+keystore.properties
+
+# Built packages and logs
+*.apk
+*.aab
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db
