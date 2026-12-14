@@ -11,8 +11,21 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        mapEngine = MapsforgeEngine(this)
-        setContentView(mapEngine.createView(this))
+        mapEngine = com.bd.relay.map.MapsforgeEngine(this)
+        val root = android.widget.FrameLayout(this)
+        root.addView(mapEngine.createView(this))
+        val bleButton = android.widget.Button(this).apply {
+            text = "BLE test"
+            setOnClickListener {
+                startActivity(android.content.Intent(this@MainActivity, com.bd.relay.ble.BleTestActivity::class.java))
+            }
+        }
+        root.addView(bleButton, android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.TOP or android.view.Gravity.END
+        ))
+        setContentView(root)
         mapEngine.start()
     }
 
